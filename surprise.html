@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BIG SURPRISE ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:linear-gradient(45deg,#ff4b5c,#6a5acd,#00c9a7);
+  background-size:400% 400%;
+  animation:bg 8s infinite;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  overflow:hidden;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+h1{
+  font-size:3rem;
+  text-shadow:0 0 20px white;
+  animation:pop 1s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.card{
+  background:rgba(0,0,0,0.3);
+  padding:25px;
+  border-radius:15px;
+  max-width:600px;
+  margin-top:20px;
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+#quote{
+  font-size:1.3rem;
+  line-height:2rem;
+
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  top:-10px;
+  color:white;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 YOU WILL CRACK IT 🎉</h1>
+
+<div class="card">
+  <p id="quote"></p>
+</div>
+
+<script>
+
+// TYPEWRITER QUOTES
+const quotes=[
+"Believe in yourself ❤️",
+"Stay calm and focused 😌",
+"Success is already yours 🚀",
+"Hard work always pays off 📚✨",
+"You are stronger than your fear 💪"
+];
+
+let q=0, i=0, current="";
+
+function type(){
+  if(i < quotes[q].length){
+    current += quotes[q].charAt(i);
+    document.getElementById("quote").innerHTML = current;
+    i++;
+    setTimeout(type,60);
+  } else {
+    setTimeout(()=>{
+      i=0;
+      current="";
+      q=(q+1)%quotes.length;
+      type();
+    },1200);
+  }
+}
+
+type();
+
+// floating hearts
+function hearts(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+setInterval(hearts,400);
+
+</script>
+
+</body>
+</html>

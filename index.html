@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>All The Best ❤️ </title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  overflow-x:hidden;
+  background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  color:white;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+
+header h1{
+  font-size:2.8rem;
+}
+
+section{
+  max-width:900px;
+  margin:20px auto;
+  background:rgba(0,0,0,0.35);
+  padding:20px;
+  border-radius:15px;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+  font-size:3rem;
+  animation:beat 1s infinite;
+  text-align:center;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:10px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.slideshow{
+  height:420px;
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+}
+
+.slideshow img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  position:absolute;
+  opacity:0;
+  transition:1s;
+}
+
+.slideshow img.active{opacity:1}
+
+.quote{
+  font-size:1.2rem;
+  line-height:1.6;
+}
+
+.tip{
+  margin:10px 0;
+  padding:10px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="heart">❤️</div>
+  <h1>All The Best for Exam!</h1>
+  <p>Believe in yourself. You are stronger than you think 🚀</p>
+</header>
+
+<section>
+  <h2>✨ Motivation for You</h2>
+  <p class="quote">
+    "Success is not luck. It is preparation, focus and confidence."<br/>
+    "Stay calm, your future self is already proud of you." ❤️
+  </p>
+</section>
+
+<section>
+  <h2>📸 Memories / Strength</h2>
+  <div class="slideshow">
+    <img class="active" src="https://scontent.fnag4-1.fna.fbcdn.net/v/t1.15752-9/680176752_1261345932655232_3498850482054451425_n.png?_nc_cat=101&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=LvrO74zvoKYQ7kNvwGdv_lj&_nc_oc=AdrpWZkl5jxgILbADJ8XuOdbXejgQJ5j-Ed7r9xMaLP5tcrztbCCnOSvHfm6IOvrZHK8HAU9lQt03Emxzm-TQmuE&_nc_zt=23&_nc_ht=scontent.fnag4-1.fna&_nc_ss=7b6a8&oh=03_Q7cD5QHJyViCCN_iVCRqefx9iwAxhU7_-5A78n2mlP-3eXkRTw&oe=6A2F7F52">
+    <img src="https://scontent.fnag4-1.fna.fbcdn.net/v/t1.15752-9/680176752_1261345932655232_3498850482054451425_n.png?_nc_cat=101&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=LvrO74zvoKYQ7kNvwGdv_lj&_nc_oc=AdrpWZkl5jxgILbADJ8XuOdbXejgQJ5j-Ed7r9xMaLP5tcrztbCCnOSvHfm6IOvrZHK8HAU9lQt03Emxzm-TQmuE&_nc_zt=23&_nc_ht=scontent.fnag4-1.fna&_nc_ss=7b6a8&oh=03_Q7cD5QHJyViCCN_iVCRqefx9iwAxhU7_-5A78n2mlP-3eXkRTw&oe=6A2F7F52">
+    
+  </div>
+</section>
+
+<section>
+  <h2>📚 Exam Tips</h2>
+  <div class="tip">✔ Revise important concepts only</div>
+  <div class="tip">✔ Don’t panic during exam</div>
+  <div class="tip">✔ Manage time smartly</div>
+  <div class="tip">✔ Trust your preparation</div>
+</section>
+
+<section style="text-align:center">
+  <h2>🎉 Surprise Zone</h2>
+  <button onclick="msg()">Quick Motivation ❤️</button>
+  <button onclick="openPage()">BIG SURPRISE 🎉</button>
+  <p id="m"></p>
+</section>
+
+<footer>
+  Made with ❤️ for your success
+</footer>
+
+<script>
+
+let i=0;
+let imgs=document.querySelectorAll(".slideshow img");
+setInterval(()=>{
+  imgs[i].classList.remove("active");
+  i=(i+1)%imgs.length;
+  imgs[i].classList.add("active");
+},2500);
+
+function msg(){
+let text="You are going to CRACK Infosys exam with confidence 🚀✨";
+let i=0;
+document.getElementById("m").innerHTML="";
+
+let t=setInterval(()=>{
+  document.getElementById("m").innerHTML+=text[i];
+  i++;
+  if(i==text.length) clearInterval(t);
+},40);
+}
+
+function openPage(){
+  window.location.href="surprise.html";
+}
+
+</script>
+
+</body>
+</html>
+
+
